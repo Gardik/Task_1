@@ -25,29 +25,53 @@ class BurgerTest {
 
     @BeforeEach
     void init() {
+
         burger = new Burger();
         burger.setBuns(bun);
     }
 
     @Test
     void setBunsSetsBunField() {
+
         assertSame(bun, burger.bun);
     }
 
     @Test
-    void addRemoveMoveIngredientWorks() {
+    void addIngredientAddsItemsToIngredientsList() {
         burger.addIngredient(sauce);
         burger.addIngredient(filling);
+
         assertEquals(2, burger.ingredients.size());
-
-        burger.removeIngredient(0);
-        assertEquals(1, burger.ingredients.size());
-        assertSame(filling, burger.ingredients.get(0));
-
-        burger.addIngredient(sauce);     // [filling, sauce]
-        burger.moveIngredient(1, 0);     // [sauce, filling]
         assertSame(sauce, burger.ingredients.get(0));
         assertSame(filling, burger.ingredients.get(1));
+    }
+
+    @Test
+    void removeIngredientRemovesItemByIndex() {
+
+        burger.addIngredient(sauce);
+        burger.addIngredient(filling);
+
+
+        burger.removeIngredient(0);
+
+
+        assertEquals(1, burger.ingredients.size());
+        assertSame(filling, burger.ingredients.get(0));
+    }
+
+    @Test
+    void moveIngredientMovesItemToNewIndex() {
+
+        burger.addIngredient(sauce);
+        burger.addIngredient(filling); // [sauce, filling]
+
+
+        burger.moveIngredient(0, 1);
+
+
+        assertSame(filling, burger.ingredients.get(0));
+        assertSame(sauce, burger.ingredients.get(1));
     }
 
     @Test
@@ -83,7 +107,6 @@ class BurgerTest {
         assertTrue(receipt.contains("(==== black bun ====)"));
         assertTrue(receipt.contains("= sauce hot sauce ="));
         assertTrue(receipt.contains("= filling cutlet ="));
-
         assertTrue(receipt.matches("(?s).*Price: 230[\\.,]0{6}.*"));
     }
 }
